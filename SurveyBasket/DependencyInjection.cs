@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.IdentityModel.Tokens;
 using SurveyBasket.Health;
 using SurveyBasket.OpenApiTransformers;
+using SurveyBasket.Repositories;
+using SurveyBasket.Repositories.Interfaces;
 using SurveyBasket.Services.Interfaces;
 using SurveyBasket.Settings;
 using System.Reflection;
@@ -53,6 +55,12 @@ public static class DependencyInjection
         services.AddScoped<IResultService, ResultService>();
         services.AddScoped<IRoleService, RoleService>();
         services.AddScoped<IUserService, UserService>();
+
+        services.AddScoped<IPollRepo, PollRepo>();
+        services.AddScoped<IQuestionRepo, QuestionRepo>();
+        services.AddScoped<IRoleRepo, RoleRepo>();
+        services.AddScoped<IUserRepo, UserRepo>();
+        services.AddScoped<IVoteRepo, VoteRepo>();
 
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
